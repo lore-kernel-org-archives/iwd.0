@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796919566;
-	b=AsVzgsWV1gCFednBh4BW52bQCffub+uM2hBms4SjmH+QZbscreRJg7QvLFFZQvONvUOL
-	 +SLQC4z/8L93NRfFPEVstUFiM0FdpSn3DU9cYdyhVIFxiYh8pYdoEpieiW6DW+aB5ECzz
-	 PQ1++Y9hQXTQnZWeosnFRCIS9zMfbx26czxMTuKW0sE/7Dgo9eoZhoTjqwBWTAJgHb5R1
-	 brYJmSTGT5xmX67Xia71YQZJrmkM3Y+esgZ4wdR9cW3qxg52mjnYcY1w5if5Q1ywOqr5H
-	 +/m8w/6jnH8T1Qrgw6JQPKe+pu1zbfxoZBAHkfpKO3Lf/mo7GKm+1vt36LM2jvrY3cA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919566;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=Fud4sI+ZEma8CNW5s69SKH4Q9ZhV6jsw+428mti/e+I=;
-	b=qkithVA9wXIystSXRQ9zeSG6SFEogA8jwE6hULIyyPQYc44wbFD2U44LVCQZF436p8C5
-	 ozZFXKZ2lg26VY6ZS40EUaIlr03wgUZaXAMu2vX8CgrsZLW4h4Y6wGAnIDGy9Uz6KGzEY
-	 5dv9De/fSuxqvkmVLtA675gChQe7beRN+tGglZRdWINTxAS1+f1o4k3WMmyLDu4Q6AofN
-	 OR8sxmuvQerCUJyu++PLPPok0IjpPrxV5Epq67N7tBycfvhsOufJupeVOJbNtpTW6RhYS
-	 v3gAoP4JpSTBa69vKeoW9kwKMJIG3+dup+310u31s2q/z+ouRGe/+SNAOyU0PHn3/cQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VtpPAU0E;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.24
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796960158;
+	b=asyxN2PiT2SShQB3FTMH82ShBLIJojbZqgDLpJ9zy2MsKJiiqhHQbi6t9e9vr1YAr553
+	 WVA+ggOUsuQJA3THdmcRY0vx9fL7tC6FW1qCvRpZisrieLhI1FOmLbN5nYyuiem7++7zz
+	 MYLpPrW+2H+RxUvldn0CREl1hWZOP+0aRx+1LKgsyDugzqN63VIrvUS7FjZsICTOruZsm
+	 9yqWXv3lo2gB6j6XisOfbTdshCrJdNi13BULctTEWbBGs0x9DUyDV6si5aJh4rMiozYt3
+	 gD0GxwcrGWrxq20twRBNAF56ujmFWpyKLyHyrLA6Bx3jdxyBHHAR0uJdPF0CVriwU8Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960158;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
+	bh=88wPSagCperSiUN/HiCapmXyXip+E5jUVKG+Pj44hz8=;
+	b=OrRbybskv4KFZHgAr4okWZrcbMi7BdyFfmLJTNPIFey000XBFPmrJc38StR/8Cu/iTGr
+	 DOtIivZfNKqLHVoFjkvyVRAzdxJ0ngfjLkli/WR2gl2jlMQRF/D3gMSU6GFTo2Dwgf8o2
+	 nPUWdcK4hg5r+eOUSa5T0yYngD7jAQ5Ydb9db4ee6X5eHfscr5G+SpdYCoV5Bnv9s7AXF
+	 Yewy5XKx3rLcl8xp0fn8gTgML5t8vtqdW/z+lqU6izj7yX8FTAgSfCo85hLGTSAiQv4eF
+	 vbJr3J3uuE2K54ZkvXzSkkpD3pKrfO8qd9oLEdeBuBccoClvmYcI1S26VShRHojBolA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pcad.it;
+	spf=pass smtp.mailfrom=pcad.it;
+	dkim=pass header.d=pcad.it header.i=@pcad.it header.a=rsa-sha256 header.s=protonmail2 header.b=j+Ivtjpb;
+	arc=none smtp.remote-ip=79.135.106.24
+Received: from mail-10624.protonmail.ch (mail-10624.protonmail.ch [79.135.106.24])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F59606A33C
-	for <iwd@lists.linux.dev>; Thu, 10 Dec 2026 16:19:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78F59606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6159606A31A
+	for <iwd@lists.linux.dev>; Fri, 11 Dec 2026 03:35:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6159606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pcad.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pcad.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VtpPAU0E
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso3520415a12.0
-        for <iwd@lists.linux.dev>; Thu, 10 Dec 2026 08:19:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796919564; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jUpv5N7Aqc54GLZptNihbJrkSzSYSfI9S70/0qTb16j63R4L+cjTWzK7JmJ08j7l1v
-         KeSW21AQxNU0LgpEZQc0pCGNwD3fFsAaQ0GB8WDiy9G2bCcQf2BuLkP7qGxQEo8Owv5W
-         tFgMSfEa2qYJGO+2Yy9P6VZSuAoXoBYsDyCi/wDjiXckfGw2Gw4mqLL9vU1DZK/INZcW
-         7jqWUyclk5Teik2/K29oDJsTUdquXm68g9d1MCHk1MyLLbMbeinUwZZ7vjK+sfRJfUsR
-         YavVguRm1XIn7EbrHM/6Vpb/7iarFrw6+S1PNjcCE93jIA+5/umyZlUnAYGRwnziYJP/
-         qcCA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=Fud4sI+ZEma8CNW5s69SKH4Q9ZhV6jsw+428mti/e+I=;
-        fh=LVwSdJJT2poHpWJpvI73c3fFqaJVA08Td3ZAiex6+kI=;
-        b=ctlHHClCvLy6nYRXvVxrW368RpF2kkZKnXE87Kxicg7hV/F0m3bv/eknWuedLeedl/
-         gdd2kemVAPk/S+rNZpUQCV0lQZKCmbgClfbfMkKNZEMiIOmBfU293NIFoFTSFxgmqOXU
-         tdZUGTQ7yqYvOQaERrloNjy4xgtTUs2pn1pGLYWiHp8BaOF3yM5F4Y+8sefATcgKFcVv
-         yGY3XfGao/9xd/T0m7tBxK79s7KqGQV6vEBweRzkwEK156sxEyON96A3RnMcVbEmFoa3
-         JCo1lhzqRRp9q/vV3NCOjv8eOylanrXy5sfPsFfApjynE1S9u/8wjJK1kBk70mydaVI+
-         IFRQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796919564; x=1797524364; darn=lists.linux.dev;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Fud4sI+ZEma8CNW5s69SKH4Q9ZhV6jsw+428mti/e+I=;
-        b=VtpPAU0EmHjYa2hFK4oGRulxhDCuYTJjm4SRu5aln/ppRMFBjCHRn0jWi4l9vZ0bZZ
-         lTobcNnx9e39BVafh4IwQnkmzTPZbOf/sugOpwVinAs5uNF8q0PssGBvhLuOb+Cx8MHx
-         HVK6BXEUxDTdSXgsJ+sE/PUYjgn2vmJtIXSNt79dPb4tPsMQX0W8Q9lrn3P+rYrVjIQV
-         eNnzHEqcIbUOD4074ldLN8MOLvNyoxDt0oaLbb80K6zroY+QU/ZaMy+E0tVns7BNlOJx
-         FLlGh5yYaCo+3xRzxyxsHL4/r5124zxGSfIek2YlHK3TQHJaGf4cBwNBV+Z4fpZvCACb
-         EitQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919564; x=1797524364;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Fud4sI+ZEma8CNW5s69SKH4Q9ZhV6jsw+428mti/e+I=;
-        b=JNb9vgWQKAvAUQwqKgrXrUFhQg+6IWRd0Ri9QMJtUIePd6HNapA5foionTIePWg1Fs
-         N+HDB1NIUXomsoDFF8k6Gi5yaAHK7vBhxqtORIw8buxUocoogmcX1b1ZnqKP7zCb0h/Q
-         3OO/eV2RxoXo07OY1VuULSd4/Nn7SoHv889jEZPGdoAmKXEMDf5fU+AFGDmA+n7aQUmf
-         nGvNULmmX50dvPMmZg9bnZX6Ug65BBEPnWXn9cCWo62k77csXcyjyA0mzczqkgN6QBm/
-         SRRIZaZVtjOvyiDGVl1C2ywrkbnoV2B9CtWpkPgWLbKmEJcUldvf7iNLL9X9b0zjEFsH
-         tbcw==
-X-Gm-Message-State: AB4q+uEWmBSc8zIs7PIJZIYZZ0Nv9cIxYICYmaBClygZFx7YTcM7VLGt
-	jil86dIufmUGpFsFlASeWta3QnO9uxXBUMM3/pxwK8xXOdXc5uQ4aZbnEPJfen59kDBEyR4l5Ci
-	pXpwx/KaPW8PwPVBmNuzTgVvR1AzpAFS6Oa7pb+lgYA==
-X-Gm-Gg: AZFdTZeTl3C5FTEw6i5PpDBV7Ka+a2TomtL+SsEk8QQmSGRXtssJBEBzC4heTJBnLio
-	ijM95WHVV6l+/SIyEgRs3RCvAgK9z3IHsUmH+wifbVhpnw8IDOBei3U9RED1jaGngyly8c3uk9J
-	CegOPcS7vTsrY8OcWjixXDfUPlhT3d7Ucbbs4IWrCxXt5PbRC6pmEF4lu+88ZTWx6CFrdcWGuMP
-	05bdy8c2c+2EyygDuKKclhhwSTdXQEdg/19+QvOPLzlj1GpwZU8hWIBWoMVhmZLiht8DKamqpIT
-	JwV8vE2wQtZQTVSVjTsImUXCuqbLBZDOdzrekfKWoafoNBHFEW9xZaXaiNmIR7MJ7qxW+qtB3zT
-	xTEHVt2LyQjYYL3WUBshaMYSpy/z70m6LrQrKGs5Za/B29B+s+5Sc3F11qYs=
-X-Received: by 2002:a05:6402:c710:20b0:6bc:9144:7918 with SMTP id
- 4fb4d7f45d1cf-6be65e54267mr2732934a12.20.1796919563762; Thu, 10 Dec 2026
- 08:19:23 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=pcad.it header.i=@pcad.it header.a=rsa-sha256 header.s=protonmail2 header.b=j+Ivtjpb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pcad.it;
+	s=protonmail2; t=1796960154; x=1797219354;
+	bh=88wPSagCperSiUN/HiCapmXyXip+E5jUVKG+Pj44hz8=;
+	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=j+IvtjpbusrxxOsFD3AZnmLNLVgDNOGalG0W5d3ebydkm592lUX8I9MMC+qbg7OOF
+	 rULrpu9j7RU+fg3MvovtsavmZSmk34vchkwQX62b3/liunO1dUtwXHdGX2989aI6Uh
+	 1WqH065j3ofPXMJr9nnXRmcmxLWYmytNB1fkLsV2npQODdGkG0MFjDLr/0HgKVJCEl
+	 vC+9StY0Ij62b9Evopy6+5eeiZrKqwUzNLmLW/RIwyL8WElYG3CbDpqrhIFfFNIXuy
+	 SxkHmy0Bv27s3W/l7hVk0kQtJNS749Kdo+kgADYOb9/DS6SX8FvP4mVLAqpEn549A2
+	 0J4NkzQd3+dYA==
+Date: Fri, 11 Dec 2026 03:35:50 +0000
+To: "iwd@lists.linux.dev" <iwd@lists.linux.dev>
+From: Pier Carlo Cadoppi <dev@pcad.it>
+Subject: [PATCH] netdev: clear in_reassoc once the reassociation completes
+Message-ID: <80Uy7pYBJw_Bef_TCn8QYu97NfnptHsDUkvFtBqYHYyEKVd5igxYaFKEqg7MCfMVeuzGBA__9ids28eP5g31oUOvcD-jmvDXQR6oWZyzS6Y=@pcad.it>
+Feedback-ID: 200571071:user:proton
+X-Pm-Message-ID: 437ec8485dda4a1eac6ace4cfa68b3443e050a3e
 X-Mailing-List: iwd@lists.linux.dev
 List-Id: <iwd.lists.linux.dev>
 List-Post: <mailto:iwd@lists.linux.dev>
@@ -99,77 +59,122 @@ List-Unsubscribe: <mailto:iwd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iwd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Fouad beh taher <fouadbehtaher@gmail.com>
-Date: Thu, 10 Dec 2026 18:19:11 +0200
-X-Gm-Features: Aa3M54riHUUuW4nQWRM3GDZmU3ZevYQI0PmYxArTI5YkcFpjcaaIs2CUmQ6goYQ
-Message-ID: <CAM1n+LqbFFOY5vanNVEUgn8B8Ofd=1cPpF0F3unLecNE482SjA@mail.gmail.com>
-Subject: [PATCH] ie: reject FT subelements that overrun the IE
-To: iwd@lists.linux.dev
-Content-Type: multipart/mixed; boundary="0000000000004a02a6066249f077"
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------39a837facac8f164602159f50b57030e8355b6b60c7ce123c85531fe8417ef39"; charset=utf-8
 
---0000000000004a02a6066249f077
-Content-Type: text/plain; charset="UTF-8"
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------39a837facac8f164602159f50b57030e8355b6b60c7ce123c85531fe8417ef39
+Content-Type: multipart/mixed;boundary=---------------------027a98cb21f00fba3ec455bd4fd1589d
 
-ie_parse_fast_bss_transition() walks the FT subelements without checking a
-subelement's declared length against the bytes left in the IE. `len` is a
-uint8_t holding the remainder, so a subelement length larger than the
-remainder makes the memcpy() in cases 1-4 read past the end of the IE, and
-makes `len -= subelem_len + 2;` wrap: the loop keeps walking while the bytes
-it reads keep len >= 2, so how far it reads depends on heap contents rather
-than on the IE length.
+-----------------------027a98cb21f00fba3ec455bd4fd1589d
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
 
-An AP can hit this with one (Re)Association Response or FT Authentication
-frame carrying an FT IE whose last subelement declares a length it does not
-have. ie_parse_fast_bss_transition_from_data() is called on AP-supplied
-frames from netdev.c (assoc response), ft.c (FT authentication) and fils.c.
+After iwd roams to another access point on a fullmac driver, it
+ignores any later disconnect that the access point did not send
+itself, for as long as that connection lasts. If the link is then
+lost, for example because the signal disappears, iwd keeps believing
+it is connected and never reconnects, so the device stays offline
+until something outside iwd steps in.
 
-In the running daemon the frame sits inside ELL's netlink receive buffer
-(genl.c: unsigned char buf[8192]), so the read normally stays inside that
-buffer: garbage in the r0khid/GTK fields at worst, no crash. Without a
-sanitizer the parser simply returns success on such input, which is why the
-missing check is easy to miss.
+netdev_reassociate() sets in_reassoc, and netdev_disconnect_event()
+ignores any disconnect not issued by the AP while it is set, because
+CMD_AUTH/CMD_ASSOC produce such an event as a matter of course. The
+flag is only cleared by netdev_associate_event() or when the
+connection is freed.
 
-Reproducer, with the 2.3 source built with -fsanitize=address: a 123-byte
-association response frame with the FTE as the last IE and subelement 3
-declaring 48 bytes with 2 remaining:
+On a fullmac driver, a reassociation that takes the CMD_CONNECT path
+(PSK, SAE offload, or SAE with a cached PMKSA) never produces an
+associate event, so after a successful roam in_reassoc stays set for
+the rest of the connection. When the driver later reports a locally
+generated disconnect, such as a beacon loss, netdev_disconnect_event()
+drops it. The kernel has torn the link down, but iwd still believes it
+is connected: station stays in the connected state and nothing
+triggers a reconnect.
 
-  ERROR: AddressSanitizer: heap-buffer-overflow ... READ of size 48
-    #0 __interceptor_memcpy
-    #1 ie_parse_fast_bss_transition src/ie.c:1880
-    #2 ie_parse_fast_bss_transition_from_data src/ie.c:1925
-  0x... is located 0 bytes to the right of 123-byte region
+Seen on brcmfmac (BCM4387, roamoff=3D1, WPA3-Personal with SAE offload):
+a locally generated disconnect 5 seconds after a successful roam, and
+another one 3 hours after a later roam, were both ignored. Each time
+the station stayed "connected" with no link until an external
+watchdog cycled the radio about a minute later.
 
-An unknown subelement id with length 0xf0 gives a READ of size 1 at
-src/ie.c:1844, 238 bytes to the right of the same region. The driver and the
-ASan logs are available on request.
+Clear in_reassoc in netdev_connect_ok(), as is already done for in_ft.
 
-Fix: reject a subelement that does not fit in the remaining IE bytes, before
-the copies and before the len update. Valid FTEs built by
-ie_build_fast_bss_transition(), and a hand-built one carrying all four
-subelement types, still parse to the same values.
-
-Signed-off-by: Fouad Taher <fouadbehtaher@gmail.com>
+Assisted-by: Claude:claude-opus-5-5
 ---
- src/ie.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+I couldn't trigger this on demand. A deauth from the AP takes the
+disconnect_by_ap path, which the guard doesn't drop, and switching a
+band off on my AP (a FRITZ!Box) sends a deauth too. An
+"iw dev wlan0 disconnect" from outside iwd gets -EPERM, since iwd owns
+the connection (SOCKET_OWNER). The evidence is therefore from real
+events.
 
-The patch is attached as iwd-2.3-ft-bounds-099a4d4f.patch.
+Unpatched 3.12, with -d:
 
---0000000000004a02a6066249f077
-Content-Type: text/x-patch; charset="US-ASCII"; name="1-iwd-2.3-ft-bounds-099a4d4f.patch"
-Content-Disposition: attachment; 
-	filename="1-iwd-2.3-ft-bounds-099a4d4f.patch"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mxhrhfa80>
-X-Attachment-Id: f_mxhrhfa80
+  02:52:10 netdev_mlme_notify() MLME notification Connect(46)
+  02:52:10 netdev_connect_ok()
+  02:52:10 station_reassociate_cb() 2, result: 0
+  02:52:15 netdev_mlme_notify() MLME notification Disconnect(48)
+  02:52:15 netdev_disconnect_event()
+  (nothing from station until a watchdog cycled the radio at 02:53:12)
 
-LS0tIGEvc3JjL2llLmMKKysrIGIvc3JjL2llLmMKQEAgLTE4NDQsNiArMTg0NCwxNSBAQAogCQlz
-dWJlbGVtX2lkID0gKmRhdGErKzsKIAkJc3ViZWxlbV9sZW4gPSAqZGF0YSsrOwogCisJCS8qCisJ
-CSAqIFRoZSBzdWJlbGVtZW50IG11c3QgZml0IGluIHdoYXQgaXMgbGVmdCBvZiB0aGUgSUUuICBX
-aXRob3V0CisJCSAqIHRoaXMgY2hlY2sgYSBkZWNsYXJlZCBsZW5ndGggbGFyZ2VyIHRoYW4gdGhl
-IHJlbWFpbmluZyBieXRlcworCQkgKiBtYWtlcyB0aGUgY29waWVzIGJlbG93IHJlYWQgcGFzdCB0
-aGUgZW5kIG9mIHRoZSBmcmFtZSwgYW5kCisJCSAqIG1ha2VzIHRoZSBsZW4gc3VidHJhY3Rpb24g
-d3JhcCBzbyB0aGUgbG9vcCBrZWVwcyB3YWxraW5nLgorCQkgKi8KKwkJaWYgKHN1YmVsZW1fbGVu
-ID4gbGVuIC0gMikKKwkJCXJldHVybiAtRUlOVkFMOworCiAJCXN3aXRjaCAoc3ViZWxlbV9pZCkg
-ewogCQljYXNlIDE6CiAJCQlpZiAoc3ViZWxlbV9sZW4gIT0gNikK
---0000000000004a02a6066249f077--
+"iw event" reported that disconnect as a local request, and there was
+no Associate(38) event in the whole boot. The second outage (06:17:02)
+has the same shape; the last connection change before it was a
+successful roam at 02:53:25.
+
+Patched 3.12 on the same machine, over the following night: three
+locally generated disconnects, each 7 to 30 minutes after a successful
+roam with no disconnect in between, so each would have been dropped
+before. All three were handled and iwd reconnected within 3 seconds:
+
+  00:21:28 Received Deauthentication event, reason: 0, from_ap: false
+  00:21:28 event: state, old: connected, new: disconnected
+  00:21:31 event: state, old: connecting (auto), new: connected
+
+Joel Reymont's out-of-tree series for full-MAC reassociation [1], which
+I haven't seen on this list, also changes this guard (its patch 3/7
+stops ignoring local disconnects during a CMD_CONNECT reassociation).
+This patch only fixes the flag staying set after the reassociation has
+succeeded.
+
+[1] https://github.com/joelreymont/omarchy-mx-wifi-drop-fix/tree/master/fi=
+xes/iwd
+
+ src/netdev.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/netdev.c b/src/netdev.c
+index e639a1f8..0c2351d2 100644
+--- a/src/netdev.c
++++ b/src/netdev.c
+@@ -1451,6 +1451,7 @@ static void netdev_connect_ok(struct netdev *netdev)
+ 					netdev->user_data);
+ 		netdev->connect_cb =3D NULL;
+ 		netdev->in_ft =3D false;
++		netdev->in_reassoc =3D false;
+ 	} else
+ 		l_warn("Connection event without a connect callback!");
+ =
+
+
+
+-----------------------027a98cb21f00fba3ec455bd4fd1589d--
+
+--------39a837facac8f164602159f50b57030e8355b6b60c7ce123c85531fe8417ef39
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wrsEARYKAG0Fgmsbb4gJEIRNRGyspnDsRRQAAAAAABwAIHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmeLrL3GAVIi/LfZPi+wqQvMnUeHSto7UAHe28T0
+JsOp4RYhBEJ8eQ3D+l69GhVwaoRNRGyspnDsAABCXwD/Sr/lSgfSAUoGH82t
+/n/xcpq8Ox9CVAdCIPz/YCz43B0BAK7wR2XCHEB3KoTzyHlvVFr9TQ73OtdC
+fNhchP8jWMoA
+=RJp6
+-----END PGP SIGNATURE-----
+
+
+--------39a837facac8f164602159f50b57030e8355b6b60c7ce123c85531fe8417ef39--
+
