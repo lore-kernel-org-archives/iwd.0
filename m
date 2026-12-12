@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797080914;
-	b=Yh78yJdxJkn3fxII4ge+BMNR+pcrWLIGSdxUzn7tC7ImUT4Lhm7ONWBaFY1OV6hDAblW
-	 SdNqfoemNuktS8vYNF2Z25FRJO3eSiGIs86WsF1oSs3otF4/F4XZILglucdqRBM3sdk7i
-	 Wd3eYou4GQNQMWmmET04Q6zLtLwaHhFypatTU3s/rOvyUFaXpEErtKHXwp+EtXiDryzVl
-	 ijM0EP5KQqtrS4pdAXP9PXd2gtV0YYRGYms+xayTBqkVYnEEd+S7wwV4lbBFG8PBh9W8R
-	 15+PL8vWE0Vgr0yLOHfJk9E3X/oSvIyga4BG/Ls6xjmWLg5EUGF2CsgvgPg5lJkDqrA==
+	b=CqIuEAk6893l0TkDm6fEq9EXdHI1lq4baJXlUUaBPogDVGchHz8AoGvcPCERw+5T5nAC
+	 H5AhSsfwmHs6EpuKcT3JUyC4OJ3ZoRSv+wUJewju0+qHekMBdHgbeXPGhX2ejkRP4wVT1
+	 hsXpjamYqBPLGTKGIW3Bt7vdncTDCJ/NkomoOBT4IBnSSY49l/2Mq2ceu2k2d6j0VvaRu
+	 ihSf8+QW6JRKRdLgNficc3erxo9+ASKht+vhA1Swg1G8NgApXsAhbz0JFot3gye9Ibgpt
+	 r2kOvu2qwTaDNbbggAO8bsXQNg5523vBJnH3IHpE1vvrh/lu6Q1PsspFm3F5AWAORrw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797080914;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zfpoEYt8DolunWZAIgXeRBmrkF34z1Uz5Q640VqrQnc=;
-	b=sUlzulO22cyUZ3fTkpWl10qGBmh86YItmBU01yPDvnnjvrYTJ5xJJdyGt4Kca0HqNffS
-	 txPYyrv5+Cz8iApDIu+8KjHP1O4Gx3CdlzoZsdAFzydhko9F+IGWSyvuOb/vn7fD4/MnW
-	 1X2tFmDJSovBqj3Qjc7iXLBKwWg5OOP9lWp0Qz+wyvw67czRmYgfhmd6Y64YDyZ2XPupc
-	 BrjHEA3ujIJL0sSb6RZCpWsu/DBW6ZwCIOIrhZN2AgcT6KCRVN/ct5oLs9Y/+DqZ3w5gm
-	 7yzEHFd7d090e5sHgVb6YUb6QtEVg0W4a6q7H/s5fcJwH4dUCRZTVx5hdgsET712GdQ==
+	bh=TstYseunm6/Fw+9pAVdIGzjY8elZ+F3bzSC3IC2Y0Zc=;
+	b=1l4+VaauYt/+QYJaEDztPqMrjgAKCrsLKy5jBEBTS/9nDawh5xIjlmlCWOLYxPBE8rjl
+	 sJBOZIOPWUqsKbjSqsKPXHbTYhWZiaCR+9S7jHKS0Ku5EU62gZcyXQ3xr0GmYyqrEbQYI
+	 1aq8KNBuCbFv0PAO3Bt3zx8ASxQZR+h5Iwrf9ds5hqcaGMf6U3+apoeard1SBKlYSO71G
+	 qybAbOZJY/KeUb80JadwFDNuIXDOhsjO+nEJfF3NgFMYXy72qOE+4xNJIwLRn5+AaSoQH
+	 qeMP9pI3JDeh7f+oDtM2PsSl6nBEM5cRSjiYQxg6JygNIRYRLw3RMKjM5kviynGJ4OA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBWWkWXK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwLKLNRu;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C03B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69115606A327
 	for <iwd@lists.linux.dev>; Sat, 12 Dec 2026 13:08:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBWWkWXK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwLKLNRu
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797080914;
-	b=gwATOpFDtuF3Wp8FOQntFf6a6enUMy3f7Caqcqnd1hsyQB8oh7UVKoaH5MReCWZH1hQJ
-	 dg61YfGslgPJdM0P11aSa/oBjdOsl/+Bj8ESgOUVDSUZO4DvA0tAs3Ye4sw5U46ZeKt0z
-	 VL7Zb5uNoY3gptGO6mHfZcfpPd+Cyab+Bq3oZWa2TOn12F4buGVqjloJyzKKxmAZaBafN
-	 JOdqSsQg/oSobiN9tfMxOABNC0qotA+ydR5kpQ3b9TrVf6kErv5SQrJAFEfLO4NLE/1eZ
-	 vDrtOfPLGKMm5wsLWgj8boerx7WZXb3DjLyi9+nPkEK4xQMUxIFgQn6kzKwefeLSxRA==
+	b=YmcqXO7DEWTA7/fN5wgJgG1fZtvxXMESZj7uVoDJL0Cma6eS16vpyxV5MQI/X+QahqTw
+	 UX8ZMvqC5PQes/prPBzYVOksxH8ay0T1krZoBTb9mHTWSuKrBEZBRqfXs8a9p3lr4Bt02
+	 SNfpfBt00ZrexSSubeyEr1IPDNrKltj3U5Q3WLTvZMul494JSI5MzdeaoA52W7v2odnIc
+	 r4r4GNZCdl6MIErfOtMc5ulJ+8snC0v6DRNn4Eh2TH1JilsV3h4jLOFd+Q8zCW2aAKZpY
+	 HyBCuO5Q95nEyS996Z4q8fG9p27eGFEgGd7UmYNKxIcSGIv5wMbcApPllMoev+vR1Sw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797080914;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=zfpoEYt8DolunWZAIgXeRBmrkF34z1Uz5Q640VqrQnc=;
-	b=iTJ1HUdoppCxXHnd2QWtmpJ1axC56g5NRJiFuen9eUO8xs89JDAtLm93MANr6b09qE2U
-	 gmsAM5Q7KEUJcaxXHhBOLLYbvYTscuEF4N7bxVCwlzW55UUwW18ZWSrzZMnGJmORRCV59
-	 /V7gLiX3mmDjHyJM+e/zIonXfu9H/VIHEB0mqg9GPHDO6IL4aULzdWWau+NqV4HSffyUj
-	 YJE+PeVAWHWYCrWYUbgrxHcez0G6+1VXjwcDmfTU3pN6MlQNEMBlgIDeeFDqZFoA1Jm5a
-	 2SDix/MB40qmjrMqevCpDBPtpNAYuss4zWLmJGM8vV+DTT/qCCNuSLEUkKvouyTuqCg==
+	bh=TstYseunm6/Fw+9pAVdIGzjY8elZ+F3bzSC3IC2Y0Zc=;
+	b=uTd7PpEH6mDQChaGuoRCtACjfvQgFqppkw5hst2ZdLQ5O4EjpNUpBD2t9neysUfq9UpN
+	 7aZoJeY1NeLiih66Q1w3WBD8tN47fIJ/L4Ct1hlCCSEMjkcwH5XViybjkpC3/VVy50cx6
+	 PVwE1AXvP2QFCmOyNQ9qssCM/5tffDi3126XFrE7u+NQMC24ki0V4rXv4SBm31HtwUBTB
+	 2/zm9pn1Z8mdE2RUj1VSRTn+uNurRGEEThoyILdhi4cFwRG1DOb99dw6ZZge0wQ8JZhg/
+	 IQXCwkY0XFJMIBP/2NTu+kJ/ODWOo5Q/Y2KavvC477BEqytEMArpE3aQwgsvwScCFfg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 44FCB1F01562
+	by smtp.kernel.org (Postfix) with ESMTPS id A7BE11F01565
 	for <iwd@lists.linux.dev>; Sat, 12 Dec 2026 13:08:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797080914;
-	bh=zfpoEYt8DolunWZAIgXeRBmrkF34z1Uz5Q640VqrQnc=;
+	bh=TstYseunm6/Fw+9pAVdIGzjY8elZ+F3bzSC3IC2Y0Zc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Reply-To;
-	b=VBWWkWXK5fDRV9etFmkECI/f0HDEGdFTsl1ojp7nVLCqithy9Hr8l1FKwqNUWWdgK
-	 iinU5yJWdSdZdg4CAnkxRvKSObQtcRY4Yl1ykbP6z5c5MLa6KYvqTq5PQWEEJyKNGi
-	 9hx+JwWQ39xjcZCijcng37hudl0VwL3qGR39y7ci2vxzHypEofHqi+sGbSBZGE93vC
-	 wZj4u4Q9Cxhz+8jsQ255z8OtmEeXOaj6c/Z2cIvaQxRt6gRRJ8fmgM9hc9ZfM0SYsZ
-	 UohGW6kHmy4TuBflUfKwc3S6anlPfFK8ygwKWLJGiUOK2b7CPqtIPSrmfTGLEKvWs8
-	 odwGqurxVGEbw==
+	b=lwLKLNRuI6R6b9PZRLA9kYE6/pIOPnNRlAU+FxZkCrKW8T67tmpxdZYmQnkpmhlqt
+	 yLWXpdjglIyjp77j7eHoBfdVsVQ/uYU7c1TiWWxX2u7LCVD4ZqvqEBuWC5gONVwzc3
+	 HVKi8JXIUl7xPzl+8NnxcOEAndufjNONOOpkMj9qQsVA1oMH6GcsajFbDk96XcrjxQ
+	 EfSMxts7yP5uKg3TKeBAPzlOHNPLeYmILLuV+tjx3JyVe9xD92RktwXqtPrh0WuHCh
+	 rmHHpEX2H19K+VBac1muyKg6ImlDBbsYRvlR3WMqZMuObjMp56OfkcfaVO9pCmLHQg
+	 giFYZRU0Wn6Bw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C4DEB52E72
-	for <iwd@lists.linux.dev>; Sat, 12 Dec 2026 13:08:32 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3503652E7E
+	for <iwd@lists.linux.dev>; Sat, 12 Dec 2026 13:08:33 +0000 (UTC)
 From: Joe via B4 Relay <devnull+joe.sudmix.de@kernel.org>
-Date: Sat, 12 Dec 2026 14:08:17 +0100
-Subject: [PATCH 1/3] sae: treat Challenge Failure on Confirm as -ENOKEY
+Date: Sat, 12 Dec 2026 14:08:19 +0100
+Subject: [PATCH 3/3] autotests: add SAE test for a changed password
 X-Mailing-List: iwd@lists.linux.dev
 List-Id: <iwd.lists.linux.dev>
 List-Post: <mailto:iwd@lists.linux.dev>
@@ -83,16 +83,16 @@ List-Owner: <mailto:iwd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-sae-ask-again-v2-v1-1-01ca4caf2610@sudmix.de>
+Message-Id: <20261212-sae-ask-again-v2-v1-3-01ca4caf2610@sudmix.de>
 References: <20261212-sae-ask-again-v2-v1-0-01ca4caf2610@sudmix.de>
 In-Reply-To: <20261212-sae-ask-again-v2-v1-0-01ca4caf2610@sudmix.de>
 To: iwd@lists.linux.dev
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797080913; l=1154;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797080913; l=2955;
  i=joe@sudmix.de; s=default; h=from:subject:message-id;
- bh=sXGxQpc2CL5loKV1/f+slJxEa6Ft3VQmOZd/Nscrt4c=;
- b=eSr8pAvvq276lSmaMuB0E0Iw5d4o/p6brgs7/b+67GJRVFnilBGI5m/Yd0o+7otAnzeehG1eo
- Jslf1Z6YxShBBJ0tBtEFduJfIra2bN0ht09A225vyeXt1nkPiHmr5nS
+ bh=jA/ZufMq4LRQCeo4W1COzy7Sv0lEbByK2tGyG0l7kYs=;
+ b=R2sBNGgOrmNw5M+2tspJQz8qkE+xUrwjUSGUHjJmUBHcFEuiPiHlF3mh40tvXggzKNx1yCzc7
+ gZp/LFtst8jCN1I3mR/yHGpvR6foKU4/yydFR/KSY2QtGBWQBdVEnjo
 X-Developer-Key: i=joe@sudmix.de; a=ed25519;
  pk=vaX11uVm57me/1N8otNmzMMnsE+f0U3/Hi9TCPbnvZM=
 X-Endpoint-Received: by B4 Relay for joe@sudmix.de/default with
@@ -103,34 +103,98 @@ Content-Transfer-Encoding: 7bit
 
 From: Joe <joe@sudmix.de>
 
-hostapd rejects a Confirm that does not verify with status 15
-(Challenge Failure), and with status 1 (Unspecified Failure) only when
-it has more than one password to try. Both mean that the passwords do
-not match, but only the latter was mapped to -ENOKEY.
+A known SAE network whose saved passphrase no longer matches the AP's:
+the first Connect() fails without asking the agent, the next one asks
+it and connects.
 ---
- src/sae.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ autotests/testSAE/password_changed_test.py     | 70 ++++++++++++++++++++++++++
+ autotests/testSAE/profiles/ssidSAE.psk.changed |  2 +
+ 2 files changed, 72 insertions(+)
 
-diff --git a/src/sae.c b/src/sae.c
-index 9ffdf64..c2c0a7e 100644
---- a/src/sae.c
-+++ b/src/sae.c
-@@ -1236,8 +1236,13 @@ static int sae_verify_confirmed(struct sae_sm *sm, uint16_t trans,
- 				l_ecc_curve_get_scalar_bytes(sm->curve));
- 		size_t hash_len = l_checksum_digest_length(hash);
- 
--		/* Most likely the password is wrong */
--		if (status == MMPDU_STATUS_CODE_UNSPECIFIED && len == 0)
-+		/*
-+		 * Most likely the password is wrong.  hostapd rejects a
-+		 * Confirm that does not verify with Challenge Failure, or
-+		 * with Unspecified Failure when it has more passwords to try.
-+		 */
-+		if ((status == MMPDU_STATUS_CODE_UNSPECIFIED && len == 0) ||
-+				status == MMPDU_STATUS_CODE_CHALLENGE_FAILURE)
- 			return -ENOKEY;
- 
- 		if (status != MMPDU_STATUS_CODE_SUCCESS)
+diff --git a/autotests/testSAE/password_changed_test.py b/autotests/testSAE/password_changed_test.py
+new file mode 100755
+index 0000000..85e758d
+--- /dev/null
++++ b/autotests/testSAE/password_changed_test.py
+@@ -0,0 +1,70 @@
++#!/usr/bin/python3
++
++import unittest
++import sys
++
++sys.path.append('../util')
++import iwd
++from iwd import IWD
++from iwd import PSKAgent
++from iwd import NetworkType
++from hostapd import HostapdCLI
++
++class Test(unittest.TestCase):
++
++    def test_ask_again_after_rejected_confirm(self):
++        # A known network whose password was changed on the AP
++        IWD.copy_to_storage("profiles/ssidSAE.psk.changed", name="ssidSAE.psk")
++        self.hostapd.wait_for_event("AP-ENABLED")
++
++        wd = IWD(True)
++        psk_agent = PSKAgent("secret123")
++        wd.register_psk_agent(psk_agent)
++
++        devices = wd.list_devices(1)
++        self.assertIsNotNone(devices)
++        device = devices[0]
++
++        network = device.get_ordered_network('ssidSAE')
++        self.assertEqual(network.type, NetworkType.psk)
++
++        condition = 'not obj.connected'
++        wd.wait_for_object_condition(network.network_object, condition)
++
++        # The saved passphrase is used and the AP rejects our Confirm
++        with self.assertRaises(iwd.FailedEx):
++            network.network_object.connect()
++
++        self.assertEqual(psk_agent.passphrases, ["secret123"])
++
++        # The next Connect asks the agent instead of retrying the saved one
++        network.network_object.connect()
++
++        self.assertEqual(psk_agent.passphrases, [])
++
++        condition = 'obj.state == DeviceState.connected'
++        wd.wait_for_object_condition(device, condition)
++
++        device.disconnect()
++
++        condition = 'not obj.connected'
++        wd.wait_for_object_condition(network.network_object, condition)
++
++        wd.unregister_psk_agent(psk_agent)
++
++    def setUp(self):
++        self.hostapd.default()
++
++    def tearDown(self):
++        IWD.clear_storage()
++
++    @classmethod
++    def setUpClass(cls):
++        cls.hostapd = HostapdCLI(config='ssidSAE.conf')
++
++    @classmethod
++    def tearDownClass(cls):
++        IWD.clear_storage()
++
++if __name__ == '__main__':
++    unittest.main(exit=True)
+diff --git a/autotests/testSAE/profiles/ssidSAE.psk.changed b/autotests/testSAE/profiles/ssidSAE.psk.changed
+new file mode 100644
+index 0000000..ae5caf4
+--- /dev/null
++++ b/autotests/testSAE/profiles/ssidSAE.psk.changed
+@@ -0,0 +1,2 @@
++[Security]
++Passphrase=secret-before-change
 
 -- 
 2.53.0
