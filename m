@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.192
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047832;
-	b=a5lL5ZvC+jkGYZiupNCgNlXWPl83zisg1BqVNTbON59f11R3RAlq1TUZOEfhxOvmY7OU
-	 fTMFad7csudEXA+/sz9SoFojuRJYkVfm9aqiLM8ODKscxZcZ8Ek1GVgujORxG3T/0aiYL
-	 QlXlFKQMXtZZVPedjjBcLua1WzXzXewOhMc18JmNIdtw9cMN+93oPCj+kUSid3ABfv/yW
-	 S3mnV3p24l54k4WPXEmA5oqUWj92hEOxTJ2UEtdRI9ncmdJ98S+/YvCXSG0/DqZi/qjWu
-	 NeIsEsT+Cw+aLHN9dRhTnlp4MHM+yF98kf2dmk08sgbvMFvIUsg/tQHes6rQIJKY0Bg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047832;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Envelope-From;
-	bh=fUQ8+tl0uot4vyJKuJW/hc0Pn1QDMFHQDAnQX1+rLmM=;
-	b=ZgEsuc4jAYGjj0KGumy4aap/1pqp0oLj7bIe9gzrItN02ZGNVzV3bQJiJqh++Vv5caFS
-	 YrPHHiLISMvHEV7EMqGcg2zL+hd0860useo+25SnPGCW0R8RDik9xQs+HVkOvqV3edjuS
-	 Orpidm1Xrd8MNxa+kcn1YeYnUAk5m5/iD/v2QT+31uebIm8vXQzG0wbHYP34LNzUjrlLR
-	 pgjTE6bCM08RSVt7MP5B4tzhzyPOo9N/kzLIudvqOkH8RRKyni11kyZOdfRvOOFJ+mQ1O
-	 sNm9NhuK1M1/KlEUbE/dnBE5vApi91bOZu++Za2nDrmYPHLYyIGyVoI7+g51epbRTmg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uc.surf;
-	spf=pass smtp.mailfrom=uc.surf;
-	dkim=pass header.d=uc.surf header.i=@uc.surf header.a=rsa-sha256 header.s=privateemail header.b=Mf4xeLSX;
-	arc=none smtp.remote-ip=198.177.127.192
-Received: from out-utut-a192.jellyfish.systems (out-utut-a192.jellyfish.systems [198.177.127.192])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797080914;
+	b=GIRXtuIA+steJsh30Z6U5zXnx1eeBnkeV3CtcM0w/RO3khPIDOiHW3MyJHmjnCDeatfH
+	 SsvSLlE9iYyQBuBmPSMsJ9QbUHw1IVXMvCOaRYZf7xkGBbJ9ksFcAaIyZ+/LOQRh6MIVm
+	 wLh9z808cdfUaqLzlUa9/LrdSyfLnNb6DUdY9cv4mfjc3jtsUNHfDdxQf1yG605lK0bKr
+	 RwwGIKwTMiNa1dazYQKezMsDTqoKV6sodZ84Xuo/yiqQJgnmO1HXjvEkzyXOKlGugBv6S
+	 FgeNsNqHw+y3MofY/hL2U+JhKzaKbhPqklY1zTVgGGIF1Nk2FWjqf/gWa5One2ZKb/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080914;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=eL9jaQh3thbgOQps0jvhT2MMJpsRPMKDh4B2Ndtuwx8=;
+	b=3/HbRUY/3JvLaPKSNPkpy9k/N2oiRTKacjT2grSbcfxmHCrjGIi1ZkRGDrOgblFh+5JN
+	 ec6iQY6fmf8FZLp2uPLRMkQcT9648eX9llWJllnhIVFlF+viuTSFl+vy018sn/KpPLnrl
+	 Dkb8C5cWht8dPzSpf0gxnw+/SjXiYbyQb/Lz85qhBhOFrySW4mTOzox+ECwjQbUJPQrzv
+	 erNwOxhWXS8vzBUrQBnwVPfc/Xzdkbw1FbgShfg3yHn3sT+mumnZuU2edxo2Z81h5hA3S
+	 q1mR3BJ7UHmdb1Yt0Bh+xXYeaTPh5FIOnff2wmP9mgqTxBO3oIzBpYuknTMlbpba9Sg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mktUol1c;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C76606A31D
+	for <iwd@lists.linux.dev>; Sat, 12 Dec 2026 13:08:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mktUol1c
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797080913;
+	b=dLSmCz3iusu6DDWAdyZRhxrFrnXqi1rId7aCJL41ZEWNlOZw8nKjcPaIT0Axv4yLu7a1
+	 IHK0vBDdLPvwC/nZamYKxQiEkyK4ht4zE2iv9UkOkVbx6AQq1i6QXza+RUcz/Y7TGqvCg
+	 n3G3ud+YevzRBMRYednhHFrYnM9iIo3R9O4ktPYkRN4eamzUNpm58J5OHYkeaOu3oriSO
+	 lnfPsq+U2Mk96RQYqqJ7jY0s9CeDArDkZqx9hLiBJzt8fh7G58VvmEJQEXn5u4jl41G6D
+	 oM/GHkHnuT/pLn6/3rKkekw9bHZTWi34aSCyHYGJWprT6EOvA0qbX+auRz3B3a9xVPQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797080913;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=eL9jaQh3thbgOQps0jvhT2MMJpsRPMKDh4B2Ndtuwx8=;
+	b=ndBgJjtjoyB2M4DApd7WXfGXiHkxPDp1tPj5uYuBwSscmmUKVn3uLq1vJZn6Xc70HIMh
+	 ZQyvNQspa/vihaDWCp88A+I2Mv7Su7vwtYqJbeH0lpIJCejK/wszz0Gaa4/0jRUEtGcah
+	 NF2+uojAsxPl1VURScQfNgLLh/8oSPg27M5urGtdIfhnNf4aAMoTfYEUuevcXpD63dyHU
+	 PGIzx4W+EtvHCb9VtfrmM3opqh6VZfAJ8E3GA7pWCmZx3M0O4b+C7jS9eujMrUv89ZWcS
+	 V0ltv9FnhBza6NmkhBbXGMjs8699J5X6SnOopPafJBiKBbBWlhSlthKJUypGqWEeTyg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2AC8606A31A
-	for <iwd@lists.linux.dev>; Sat, 12 Dec 2026 03:57:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2AC8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uc.surf
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uc.surf
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=uc.surf header.i=@uc.surf header.a=rsa-sha256 header.s=privateemail header.b=Mf4xeLSX
-Received: from mail.privateemail.com (unknown [92.44.34.179])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.privateemail.com (Postfix) with ESMTPSA id 4jmXgd0pJPz8sWR;
-	Sat, 12 Dec 2026 03:56:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uc.surf;
-	s=privateemail; t=1797047805;
-	bh=fUQ8+tl0uot4vyJKuJW/hc0Pn1QDMFHQDAnQX1+rLmM=;
-	h=From:To:Subject:Date:From;
-	b=Mf4xeLSXRzsKFMoPN3jaZ4Kx/bUS3YoLIjykiqkBH/i/JsSuNhCaRJRmjgYRO4y4A
-	 DGK4fLjlEfcXrNo8TKtA75FoF90jurJZTGg9IxEmtbRIWlHDC6PWyq8BsY2wxg6TU5
-	 XtFqTzYxtIoP04yHq1BjN1J6qPDYEh3qdwaDnyH+VsoaUfrp8+lfCvFAtPNr5pv0Nk
-	 pmNq6Q8BR7gLEDTXsakgOOmiRs985uRfAdXf1jdNnESBDPK0A+x3JSP0MOaw2qX3L4
-	 7dAM5ZW84hWfqYPwGeC0DgShmtSclghaSyQjep4P9Xazqky0W/3MUXdsw0yTrORMzj
-	 eUwUUoeX93lZA==
-From: uc.surf Security <info@uc.surf>
-To: iwd@lists.linux.dev
-Subject: iwd: integer underflow in EAP-TLS fragment reassembly lets a rogue AP
- corrupt the daemon heap
-Date: Sat, 12 Dec 2026 03:56:43 +0000
-Message-ID: <179704780344.2433035.9175528578619111859@uc.surf>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.kernel.org (Postfix) with ESMTPS id 332231F00936
+	for <iwd@lists.linux.dev>; Sat, 12 Dec 2026 13:08:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797080913;
+	bh=eL9jaQh3thbgOQps0jvhT2MMJpsRPMKDh4B2Ndtuwx8=;
+	h=From:Subject:Date:To:Reply-To;
+	b=mktUol1cpEPN/a/bcPXPe+7kthRQNwbCa/CHzuX0oEDUZ83jYLQ3rVTXW1gmlpp79
+	 Q1gGrT7526hJSQHYZAvRQaoeFbEd7FPOD3AWk5In8xYlfo0p41oh9yUUnVprdaSYQ0
+	 H5vXZKmQxNMtyRzMZlMAjzry/RoCAYvXzNmp8/zvVDEVKojev2/DXHjPXh/RXEhF4J
+	 yFc8RXHkXM//QPRrydPX3pIYoSvs9MCx2YySEjoyWYPP1bpIxAqzIh81AEc3pUi4Pn
+	 URU+GWeH1LRKczVSrPYJtKY5+4CjjotkDm77t5C+naBveaqWafKBPhZWRjoqBW2Re7
+	 ltO5ht1wTWfeA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8782452E76
+	for <iwd@lists.linux.dev>; Sat, 12 Dec 2026 13:08:32 +0000 (UTC)
+From: Joe via B4 Relay <devnull+joe.sudmix.de@kernel.org>
+Subject: [PATCH 0/3] Ask again for a changed WPA3 password
+Date: Sat, 12 Dec 2026 14:08:16 +0100
+Message-Id: <20261212-sae-ask-again-v2-v1-0-01ca4caf2610@sudmix.de>
 X-Mailing-List: iwd@lists.linux.dev
 List-Id: <iwd.lists.linux.dev>
 List-Post: <mailto:iwd@lists.linux.dev>
@@ -65,113 +83,60 @@ List-Unsubscribe: <mailto:iwd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iwd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Envelope-From: info@uc.surf
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQqAMAxA0atIZgNtsA5eRRxCjRqEKg0UoXh3i
+ +Mb/q9gklUMpq5ClqKmV2rwfQfx4LQL6toM5Gj05AmNBdlO5J01YSGMMvIaogthYGjZnWXT51/
+ Oy/t+S2teL2IAAAA=
+X-Change-ID: 20261212-sae-ask-again-v2-ce6ad5c0554a
+To: iwd@lists.linux.dev
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797080913; l=1520;
+ i=joe@sudmix.de; s=default; h=from:subject:message-id;
+ bh=6kePcDvqtBTcdTHk0k3U3eQnL11KHAg/whZgBmBxnMQ=;
+ b=4xyeXttpSUY5x6MWeXwtz9fe93ZEwj0otQfLiug/67tRzAGaCaFxQwRLBqq4udlSH2Qd3pQhj
+ 9JBWgIPIVtkDZRJNJRB4rFRuW8w9M63OdatoiElY303Mq7Cy8vI9DXR
+X-Developer-Key: i=joe@sudmix.de; a=ed25519;
+ pk=vaX11uVm57me/1N8otNmzMMnsE+f0U3/Hi9TCPbnvZM=
+X-Endpoint-Received: by B4 Relay for joe@sudmix.de/default with
+ auth_id=1151
+X-Original-From: Joe <joe@sudmix.de>
+Reply-To: joe@sudmix.de
 
-# iwd: integer underflow in EAP-TLS fragment reassembly lets a rogue AP corru=
-pt the daemon heap
+When the password of a known WPA3 network is changed on the AP, iwd
+keeps connecting with the saved passphrase and never asks the agent
+for the new one, unlike for WPA2-PSK. The only way to enter the new
+password is to forget the network first.
 
-## Summary
-`eap_tls_handle_fragmented_request()` in `src/eap-tls-common.c` subtracts 4 f=
-rom the fragment length whenever the L flag is set, but the only length check=
- runs when a new reassembly buffer is allocated. A later fragment with the L =
-flag and under 4 bytes wraps the length near SIZE_MAX and defeats the capacit=
-y check. A rogue access point triggers this before authentication, and the fo=
-llowing copy overwrites the heap of the root daemon.
+Patch 1 treats the Challenge Failure that hostapd sends for a Confirm
+that does not verify as a wrong password, as Unspecified Failure
+already is. Patch 2 reports that as a handshake failure, so that
+station asks for the passphrase on the next Connect(). Patch 3 adds an
+autotest.
 
-## Affected versions
-Confirmed at `d003d0e593323b3de427f01284ede81ba61e9dcc` (`3.12`). Older relea=
-ses not checked.
+All testSAE autotests pass with the series; the new test fails without
+patches 1 and 2. Run on its own, timeout_test.py
+test_sta_confirm_not_acked fails here with and without the series
+(UML, Linux 7.3-rc6). To run on this kernel, tools/hwsim needed a local
+change, as it refuses radios with more than two addresses in sysfs.
 
-## Patched versions
-None known; the default branch is still affected.
+---
+Joe (3):
+      sae: treat Challenge Failure on Confirm as -ENOKEY
+      netdev: handle SAE -ENOKEY as a handshake failure
+      autotests: add SAE test for a changed password
 
-## Details
-- `src/eap-tls-common.c:604` unconditionally does `pkt +=3D 4; len -=3D 4;` f=
-or fragments carrying the L flag.
-- `src/eap-tls-common.c:494` returns 0 without any length check when a reasse=
-mbly buffer already exists, so the subtraction above runs unchecked on later =
-fragments.
-- `src/eap-tls-common.c:611` compares capacity against `buf->len + len`, whic=
-h wraps to a small value when `len` underflowed, so the guard passes.
-- `src/eap-tls-common.c:73` then copies the wrapped length in `databuf_append=
-()`, overflowing the heap buffer allocated for the announced TLS message size.
-- `src/eap-tls-common.c:770` is the entry from `eap_tls_common_handle_request=
-()`, shared by EAP-TLS, PEAP and TTLS; a flags-only request reaches it with a=
- zero-length payload.
+ autotests/testSAE/password_changed_test.py     | 70 ++++++++++++++++++++++++++
+ autotests/testSAE/profiles/ssidSAE.psk.changed |  2 +
+ src/netdev.c                                   | 13 +++++
+ src/sae.c                                      |  9 +++-
+ 4 files changed, 92 insertions(+), 2 deletions(-)
+---
+base-commit: d003d0e593323b3de427f01284ede81ba61e9dcc
+change-id: 20261212-sae-ask-again-v2-ce6ad5c0554a
 
-## Reproduction (from code reading; not run)
-1. Bring up a rogue access point advertising a configured ESSID and start EAP=
--TLS with version 1; let the victim associate and answer the identity exchang=
-e.
-2. Send fragment 1 with flags `0xC1` (L, M, version 1), a TLS Message Length =
-field of 100, and 10 payload bytes. The victim allocates the reassembly buffe=
-r and ACKs.
-3. Send fragment 2 with flags `0x81` (L, version 1) and no payload bytes at a=
-ll, so the payload length handed to the handler is 0.
-4. The handler subtracts 4 from length 0, the capacity check wraps and passes=
-, and `databuf_append()` copies the wrapped length into the 100-byte heap buf=
-fer.
+Best regards,
+-- 
+Joe <joe@sudmix.de>
 
-## Impact
-A rogue access point within radio range corrupts the heap of the root daemon =
-before any credential is checked, crashing iwd and potentially corrupting mem=
-ory in a root process. It needs only radio adjacency and a victim device atte=
-mpting that network; no account or certificate is required. The same handler =
-serves PEAP and TTLS phase 1.
 
-## Not verified
-- We did not run iwd against a rogue access point, so the crash or corruption=
- has not been observed live.
-- Whether the overflow is reliably exploitable beyond a crash depends on allo=
-cator layout and the bytes after the short fragment in the receive buffer.
-
-## Suggested fix
-Reject fragments shorter than 4 bytes in the L-flag branch before skipping th=
-e length field, and make the capacity comparison overflow-safe as in the diff=
- below. Neither the fix nor a test has been run.
-
-```diff
-diff --git a/src/eap-tls-common.c b/src/eap-tls-common.c
-index 1035870..9d90a54 100644
---- a/src/eap-tls-common.c
-+++ b/src/eap-tls-common.c
-@@ -601,6 +601,15 @@ static int eap_tls_handle_fragmented_request(struct eap_=
-state *eap,
- 		if (r && r !=3D -EAGAIN)
- 			return r;
-=20
-+		/*
-+		 * When the reassembly buffer already exists,
-+		 * eap_tls_init_request_assembly() returns without
-+		 * checking len, so validate it here before skipping
-+		 * the 4-byte TLS Message Length field.
-+		 */
-+		if (len < 4)
-+			return -EINVAL;
-+
- 		pkt +=3D 4;
- 		len -=3D 4;
- 	}
-@@ -608,7 +617,7 @@ static int eap_tls_handle_fragmented_request(struct eap_s=
-tate *eap,
- 	if (!eap_tls->rx_pdu_buf)
- 		return -EINVAL;
-=20
--	if (eap_tls->rx_pdu_buf->capacity < eap_tls->rx_pdu_buf->len + len) {
-+	if (len > eap_tls->rx_pdu_buf->capacity - eap_tls->rx_pdu_buf->len) {
- 		l_error("%s: Request fragment pkt size mismatch.",
- 			eap_get_method_name(eap));
- 		return -EINVAL;
-```
-
-> Disclosure: this was prepared and checked by AI agents that Ugur runs (http=
-s://uc.surf/blog/a-note-for-maintainers/). Ugur is accountable for it.
-
-Prepared: 2026-12-12 03:20 Europe/London
-
-=E2=80=94 Ugur Celik (ucsurf) =C2=B7 https://uc.surf / We find and report sec=
-urity issues in open source before attackers do. If our work helped you, a sm=
-all contribution keeps it going and makes the internet a little safer for eve=
-ryone: https://buymeacoffee.com/ucsurf
-
-Credit: Ugur Celik (ucsurf), @ucsurf
